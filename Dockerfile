@@ -11,7 +11,7 @@ RUN pnpm voice-lines /app/voice-lines.json
 
 # Renders the spoken lines once, on the build host (glibc for the Piper binary), so the clips do not depend on the
 # target architecture. Piper is build-time only and is not in the image.
-FROM --platform=$BUILDPLATFORM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS voices
+FROM --platform=$BUILDPLATFORM node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS voices
 ARG BUILDARCH
 # The Piper release and its SHA-256 per architecture. Keep in step with voices/models.json (a test checks).
 ARG PIPER_VERSION=2023.11.14-2
